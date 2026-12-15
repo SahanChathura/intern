@@ -1,0 +1,11 @@
+# Intern.lk Budget — setup
+
+1. Create a blank Google Sheet. Copy its ID from the URL between `/d/` and `/edit`.
+2. In the sheet choose Extensions > Apps Script. Replace Code.gs with the supplied Code.gs and save.
+3. In Apps Script Project Settings > Script properties add SHEET_ID (your sheet ID) and ACCESS_KEY (a unique long random password, at least 32 characters).
+4. Deploy > New deployment > Web app. Execute as Me; access Anyone (only if your Google account permits it). Authorize the script. Copy the /exec URL. The endpoint checks your private key on every request. Keep the sheet private and never publish the key. This is a personal-use shared-secret design, not multi-user authentication.
+5. Create a GitHub repository, upload index.html and app.js to its root, then Settings > Pages > Deploy from a branch > main / root. Open the resulting HTTPS Pages URL.
+6. Expand Google Sheets connection, enter the web app URL and private key, and click Connect and refresh. A new Expenses tab is created. Save a small test expense and verify the row in Sheets. If the browser blocks cross-origin requests or your Google account restricts anonymous web apps, this deployment will require an alternative backend; do not disable browser security.
+7. Set your monthly LKR budget, upload an invoice, check all extracted fields and enter the actual exchange rate if needed. Approve and save. Refresh retrieves current rows from Sheets. Budget is local to this browser; expenses are shared through Sheets. The dashboard refreshes after saves or on demand, not via live push.
+
+OCR uses Tesseract.js (English) and PDF.js from public CDNs. Invoice text is processed locally in the browser; only approved expense metadata is sent to Sheets. Original invoice files are not stored. Recognition is rule-based, not an LLM; verify amounts, dates, supplier, currency and category. PDF processing covers first 3 pages. No paid AI API required. Currency rates are manually entered. A retry with unchanged fields in the same page session uses the same ID; repeated uploads are not automatically deduplicated. No edit/delete UI yet; edit records directly in Sheets if needed. No offline saving. The Google deployment and browser OCR must be tested with your account and sample invoices.
